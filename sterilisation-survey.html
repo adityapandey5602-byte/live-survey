@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterilisation as a Service — Feasibility Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #006D6D;
+    --teal-light: #008A8A;
+    --teal-pale: #E6F4F4;
+    --navy: #0D2137;
+    --slate: #4A5568;
+    --silver: #E8EDF2;
+    --white: #FFFFFF;
+    --accent: #E07B39;
+    --text: #1A2B3C;
+    --border: #C8D6E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0F5F8;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 52px 40px 44px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,109,109,0.35) 0%, transparent 70%);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224,123,57,0.15) 0%, transparent 70%);
+  }
+
+  .org-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .org-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #4ECDC4;
+    flex-shrink: 0;
+  }
+
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    max-width: 600px;
+  }
+
+  .header h1 em {
+    color: #4ECDC4;
+    font-style: italic;
+  }
+
+  .header-meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--navy);
+    padding: 0 0 20px;
+  }
+
+  .progress-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4ECDC4, var(--accent));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 40px 80px;
+  }
+
+  /* RESPONDENT PROFILES */
+  .respondent-section {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(13,33,55,0.06);
+  }
+
+  .respondent-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .respondent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .respondent-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    background: white;
+  }
+
+  .respondent-card:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,109,109,0.1);
+  }
+
+  .respondent-card.selected {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    box-shadow: 0 0 0 3px rgba(0,109,109,0.12);
+  }
+
+  .respondent-card .role-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+
+  .respondent-card .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .respondent-card .dept {
+    font-size: 12px;
+    color: var(--slate);
+  }
+
+  .respondent-card .check {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: white;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .respondent-card.selected .check {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+
+  /* SECTIONS */
+  .section-block {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(13,33,55,0.06);
+  }
+
+  .section-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A3A5C 100%);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-number {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: rgba(78,205,196,0.2);
+    border: 1px solid rgba(78,205,196,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4ECDC4;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+  }
+
+  .section-subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .questions {
+    padding: 28px 32px;
+  }
+
+  /* QUESTION */
+  .question {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #EEF2F6;
+  }
+
+  .question:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .q-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-pale);
+    border: 1px solid rgba(0,109,109,0.2);
+    border-radius: 5px;
+    padding: 3px 8px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+
+  .q-note {
+    font-size: 12px;
+    color: var(--slate);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* INPUT TYPES */
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+  }
+
+  .radio-option:hover, .checkbox-option:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--teal);
+  }
+
+  .radio-option input, .checkbox-option input {
+    accent-color: var(--teal);
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* SCALE */
+  .scale-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  .scale-buttons {
+    display: flex;
+    gap: 6px;
+  }
+
+  .scale-btn {
+    flex: 1;
+    padding: 10px 4px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--slate);
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .scale-btn:hover {
+    border-color: var(--teal);
+    background: var(--teal-pale);
+    color: var(--teal);
+  }
+
+  .scale-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,109,109,0.25);
+  }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: white;
+  }
+
+  textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,109,109,0.08);
+  }
+
+  /* SELECT */
+  select {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%234A5568' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+  }
+
+  select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,109,109,0.08);
+  }
+
+  /* TEXT INPUT */
+  input[type="text"] {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: white;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,109,109,0.08);
+  }
+
+  /* RANKING */
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .rank-num {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--silver);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate);
+    flex-shrink: 0;
+  }
+
+  .rank-item select {
+    flex: 1;
+    margin: 0;
+  }
+
+  /* SUBMIT */
+  .submit-section {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 32px 36px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(13,33,55,0.06);
+  }
+
+  .submit-section p {
+    font-size: 13.5px;
+    color: var(--slate);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(0,109,109,0.3);
+  }
+
+  .submit-btn:hover {
+    background: var(--teal-light);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,109,109,0.35);
+  }
+
+  .submit-btn svg {
+    transition: transform 0.2s;
+  }
+
+  .submit-btn:hover svg {
+    transform: translateX(3px);
+  }
+
+  .confidential-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #A0AEC0;
+  }
+
+  /* SUCCESS */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13,33,55,0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .success-overlay.show {
+    display: flex;
+  }
+
+  .success-card {
+    background: white;
+    border-radius: 16px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--teal-pale);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .success-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .success-card p {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .close-btn {
+    margin-top: 24px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* MATRIX TABLE */
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .matrix-table th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .matrix-table th:first-child {
+    text-align: left;
+  }
+
+  .matrix-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--silver);
+    vertical-align: middle;
+  }
+
+  .matrix-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .matrix-table tr:hover td {
+    background: var(--teal-pale);
+  }
+
+  .matrix-table td:not(:first-child) {
+    text-align: center;
+  }
+
+  .matrix-table input[type="radio"] {
+    accent-color: var(--teal);
+    width: 16px; height: 16px;
+    cursor: pointer;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header-inner { padding: 36px 24px 32px; }
+    .header h1 { font-size: 28px; }
+    .main { padding: 24px 20px 60px; }
+    .questions { padding: 20px; }
+    .section-header { padding: 16px 20px; }
+    .respondent-section { padding: 24px 20px; }
+    .respondent-grid { grid-template-columns: 1fr 1fr; }
+    .scale-btn { padding: 8px 2px; font-size: 13px; }
+    .submit-section { padding: 24px 20px; }
+    .progress-inner { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="org-tag">Macquarie University Hospital · Market Feasibility Initiative</div>
+    <h1>Sterilisation as a <em>Service</em><br>— Feasibility Survey</h1>
+    <p class="header-meta">
+      This survey explores interest in a rental/subscription-based sterilisation equipment model as an alternative to capital outright purchase. Your responses will directly inform procurement and service planning. Estimated completion: 8–10 minutes.
+    </p>
+    <div class="header-badges">
+      <span class="badge">🔒 Confidential</span>
+      <span class="badge">🗓 April 2026</span>
+      <span class="badge">🇦🇺 Australian Healthcare Market</span>
+      <span class="badge">⏱ ~10 min</span>
+    </div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0% complete</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- RESPONDENT SELECTION -->
+  <div class="respondent-section">
+    <h2>Select Your Profile</h2>
+    <p class="section-desc">Please click the card that best represents you. This helps us segment responses by role. (Fictitious respondent profiles for pilot purposes.)</p>
+    <div class="respondent-grid" id="respondentGrid">
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Clinical Nursing</div>
+        <div class="name">Sarah Nguyen</div>
+        <div class="dept">Perioperative / Theatres</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Senior Nurse</div>
+        <div class="name">Mark O'Brien</div>
+        <div class="dept">Sterile Services Unit</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Infection Control</div>
+        <div class="name">Dr. Priya Sharma</div>
+        <div class="dept">Infection Prevention</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Procurement</div>
+        <div class="name">James Caldwell</div>
+        <div class="dept">Supply Chain & Procurement</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Biomedical Eng.</div>
+        <div class="name">Linda Park</div>
+        <div class="dept">Biomedical Engineering</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Aged Care</div>
+        <div class="name">Tom Whitfield</div>
+        <div class="dept">Residential Aged Care — Sydney</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Clinical Nurse</div>
+        <div class="name">Amelia Robinson</div>
+        <div class="dept">Day Surgery Unit</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Finance</div>
+        <div class="name">David Tan</div>
+        <div class="dept">Finance & Capital Planning</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Lab Sciences</div>
+        <div class="name">Dr. Fiona McLeod</div>
+        <div class="dept">Pathology & Laboratory</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Nurse Manager</div>
+        <div class="name">Raj Patel</div>
+        <div class="dept">Nursing Operations</div>
+        <div class="check">✓</div>
+      </div>
+      <div class="respondent-card" onclick="selectRespondent(this)">
+        <div class="role-badge">Ops Manager</div>
+        <div class="name">Christine Lowe</div>
+        <div class="dept">Clinical Operations</div>
+        <div class="check">✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div>
+        <div class="section-title">Current Sterilisation Practices</div>
+        <div class="section-subtitle">Understanding your existing setup and pain points</div>
+      </div>
+    </div>
+    <div class="questions">
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q1</span>
+          <div>
+            <div class="q-text">What type of facility do you primarily work in?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q1" value="public_hospital"> Public Hospital (e.g., NSW Health)</label>
+          <label class="radio-option"><input type="radio" name="q1" value="private_hospital"> Private Hospital (e.g., Macquarie University Hospital)</label>
+          <label class="radio-option"><input type="radio" name="q1" value="aged_care"> Residential Aged Care Facility</label>
+          <label class="radio-option"><input type="radio" name="q1" value="lab"> Pathology / Research Laboratory</label>
+          <label class="radio-option"><input type="radio" name="q1" value="day_surgery"> Day Surgery / Specialist Clinic</label>
+          <label class="radio-option"><input type="radio" name="q1" value="other"> Other</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q2</span>
+          <div>
+            <div class="q-text">How does your facility currently manage sterilisation of instruments and equipment?</div>
+            <div class="q-note">Select all that apply.</div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox"> On-site CSSD (Central Sterile Services Department)</label>
+          <label class="checkbox-option"><input type="checkbox"> On-site bench-top sterilisers (e.g., autoclaves in procedure rooms)</label>
+          <label class="checkbox-option"><input type="checkbox"> Outsourced to a third-party sterilisation provider</label>
+          <label class="checkbox-option"><input type="checkbox"> Single-use / disposable instruments only</label>
+          <label class="checkbox-option"><input type="checkbox"> Shared services with another facility</label>
+          <label class="checkbox-option"><input type="checkbox"> Not sure / Not applicable to my role</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q3</span>
+          <div>
+            <div class="q-text">Approximately how many sterilisation cycles does your department perform per week?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q3" value="lt10"> Fewer than 10</label>
+          <label class="radio-option"><input type="radio" name="q3" value="10-50"> 10 – 50</label>
+          <label class="radio-option"><input type="radio" name="q3" value="51-150"> 51 – 150</label>
+          <label class="radio-option"><input type="radio" name="q3" value="151-400"> 151 – 400</label>
+          <label class="radio-option"><input type="radio" name="q3" value="gt400"> Over 400</label>
+          <label class="radio-option"><input type="radio" name="q3" value="dk"> Don't know</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q4</span>
+          <div>
+            <div class="q-text">How satisfied are you with your current sterilisation arrangements overall?</div>
+          </div>
+        </div>
+        <div class="scale-wrap">
+          <div class="scale-labels">
+            <span>Very Dissatisfied</span>
+            <span>Very Satisfied</span>
+          </div>
+          <div class="scale-buttons" id="scale-q4">
+            <button class="scale-btn" onclick="setScale('q4', 1, this)">1</button>
+            <button class="scale-btn" onclick="setScale('q4', 2, this)">2</button>
+            <button class="scale-btn" onclick="setScale('q4', 3, this)">3</button>
+            <button class="scale-btn" onclick="setScale('q4', 4, this)">4</button>
+            <button class="scale-btn" onclick="setScale('q4', 5, this)">5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q5</span>
+          <div>
+            <div class="q-text">What are the most significant pain points with your current sterilisation setup?</div>
+            <div class="q-note">Select all that apply.</div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox"> High upfront capital cost of equipment</label>
+          <label class="checkbox-option"><input type="checkbox"> Ongoing maintenance and servicing costs</label>
+          <label class="checkbox-option"><input type="checkbox"> Equipment downtime / reliability issues</label>
+          <label class="checkbox-option"><input type="checkbox"> Compliance with AS/NZS 4187 standards</label>
+          <label class="checkbox-option"><input type="checkbox"> Difficulty keeping up with technology upgrades</label>
+          <label class="checkbox-option"><input type="checkbox"> Staff training requirements</label>
+          <label class="checkbox-option"><input type="checkbox"> Space constraints for in-house CSSD</label>
+          <label class="checkbox-option"><input type="checkbox"> Turnaround time / throughput bottlenecks</label>
+          <label class="checkbox-option"><input type="checkbox"> No major issues</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div>
+        <div class="section-title">Awareness & Perception of Rental / SaaS Model</div>
+        <div class="section-subtitle">Your initial impressions of sterilisation-as-a-service</div>
+      </div>
+    </div>
+    <div class="questions">
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q6</span>
+          <div>
+            <div class="q-text">Before this survey, were you aware that sterilisation equipment could be obtained through a rental or subscription-as-a-service model (rather than outright purchase)?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q6" value="yes_used"> Yes — and our facility has used or considered it</label>
+          <label class="radio-option"><input type="radio" name="q6" value="yes_not_considered"> Yes — but we have not considered it</label>
+          <label class="radio-option"><input type="radio" name="q6" value="heard"> I had heard of it but don't know the details</label>
+          <label class="radio-option"><input type="radio" name="q6" value="no"> No, this is new to me</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q7</span>
+          <div>
+            <div class="q-text">The proposed Sterilisation as a Service (SaaS) model would include: equipment rental, preventive & corrective maintenance, regulatory compliance support, consumables supply, staff training, and performance reporting — all for a single monthly fee. How appealing does this model sound to you?</div>
+          </div>
+        </div>
+        <div class="scale-wrap">
+          <div class="scale-labels">
+            <span>Not at all appealing</span>
+            <span>Extremely appealing</span>
+          </div>
+          <div class="scale-buttons" id="scale-q7">
+            <button class="scale-btn" onclick="setScale('q7', 1, this)">1</button>
+            <button class="scale-btn" onclick="setScale('q7', 2, this)">2</button>
+            <button class="scale-btn" onclick="setScale('q7', 3, this)">3</button>
+            <button class="scale-btn" onclick="setScale('q7', 4, this)">4</button>
+            <button class="scale-btn" onclick="setScale('q7', 5, this)">5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q8</span>
+          <div>
+            <div class="q-text">Which aspects of a rental/SaaS model are most attractive to you?</div>
+            <div class="q-note">Select up to 3.</div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox"> No large upfront capital expenditure</label>
+          <label class="checkbox-option"><input type="checkbox"> Predictable monthly operating cost (OpEx vs CapEx)</label>
+          <label class="checkbox-option"><input type="checkbox"> Maintenance and breakdowns covered by provider</label>
+          <label class="checkbox-option"><input type="checkbox"> Access to latest technology without replacement cost</label>
+          <label class="checkbox-option"><input type="checkbox"> Compliance documentation managed by provider</label>
+          <label class="checkbox-option"><input type="checkbox"> Reduced burden on in-house biomedical/engineering staff</label>
+          <label class="checkbox-option"><input type="checkbox"> Scalability — can flex up or down based on needs</label>
+          <label class="checkbox-option"><input type="checkbox"> None of the above are attractive</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q9</span>
+          <div>
+            <div class="q-text">What would be your main concerns or barriers to adopting a sterilisation rental model?</div>
+            <div class="q-note">Select all that apply.</div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox"> Long-term contract lock-in risk</label>
+          <label class="checkbox-option"><input type="checkbox"> Total cost over time being higher than purchasing</label>
+          <label class="checkbox-option"><input type="checkbox"> Uncertainty about service reliability / response times</label>
+          <label class="checkbox-option"><input type="checkbox"> Infection control and accreditation implications</label>
+          <label class="checkbox-option"><input type="checkbox"> Data security / digital connectivity of equipment</label>
+          <label class="checkbox-option"><input type="checkbox"> Resistance from leadership / procurement policy constraints</label>
+          <label class="checkbox-option"><input type="checkbox"> Preference to own assets outright</label>
+          <label class="checkbox-option"><input type="checkbox"> Uncertainty about TGA / AHPRA regulatory compliance</label>
+          <label class="checkbox-option"><input type="checkbox"> No significant concerns</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div>
+        <div class="section-title">Willingness to Adopt & Pricing Sensitivity</div>
+        <div class="section-subtitle">Helping us understand your commercial thresholds</div>
+      </div>
+    </div>
+    <div class="questions">
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q10</span>
+          <div>
+            <div class="q-text">If a full-service sterilisation rental package (autoclave + all maintenance + compliance) were available, how likely would you be to recommend it to your procurement or finance team?</div>
+          </div>
+        </div>
+        <div class="scale-wrap">
+          <div class="scale-labels">
+            <span>Definitely not</span>
+            <span>Definitely yes</span>
+          </div>
+          <div class="scale-buttons" id="scale-q10">
+            <button class="scale-btn" onclick="setScale('q10', 1, this)">1</button>
+            <button class="scale-btn" onclick="setScale('q10', 2, this)">2</button>
+            <button class="scale-btn" onclick="setScale('q10', 3, this)">3</button>
+            <button class="scale-btn" onclick="setScale('q10', 4, this)">4</button>
+            <button class="scale-btn" onclick="setScale('q10', 5, this)">5</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q11</span>
+          <div>
+            <div class="q-text">A mid-range tabletop autoclave (e.g., suitable for a day surgery or aged care setting) typically costs $18,000–$35,000 AUD to purchase outright. What monthly rental fee would feel reasonable for an all-inclusive service?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q11" value="lt400"> Under $400/month</label>
+          <label class="radio-option"><input type="radio" name="q11" value="400-700"> $400 – $700/month</label>
+          <label class="radio-option"><input type="radio" name="q11" value="700-1100"> $700 – $1,100/month</label>
+          <label class="radio-option"><input type="radio" name="q11" value="1100-1600"> $1,100 – $1,600/month</label>
+          <label class="radio-option"><input type="radio" name="q11" value="gt1600"> Over $1,600/month (if service value justifies it)</label>
+          <label class="radio-option"><input type="radio" name="q11" value="unsure"> Not sure / need more information</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q12</span>
+          <div>
+            <div class="q-text">What contract term would your facility be most comfortable with for a sterilisation rental agreement?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q12" value="12m"> 12 months</label>
+          <label class="radio-option"><input type="radio" name="q12" value="24m"> 24 months</label>
+          <label class="radio-option"><input type="radio" name="q12" value="36m"> 36 months</label>
+          <label class="radio-option"><input type="radio" name="q12" value="48-60m"> 48–60 months</label>
+          <label class="radio-option"><input type="radio" name="q12" value="flexible"> Month-to-month (even at a premium)</label>
+          <label class="radio-option"><input type="radio" name="q12" value="dk"> Don't know</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q13</span>
+          <div>
+            <div class="q-text">Please rate the importance of each service feature when evaluating a sterilisation rental provider.</div>
+          </div>
+        </div>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="width:42%">Feature</th>
+              <th>Not Important</th>
+              <th>Somewhat</th>
+              <th>Important</th>
+              <th>Critical</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>24/7 breakdown response & loaner unit</td>
+              <td><input type="radio" name="m13a"></td>
+              <td><input type="radio" name="m13a"></td>
+              <td><input type="radio" name="m13a"></td>
+              <td><input type="radio" name="m13a"></td>
+            </tr>
+            <tr>
+              <td>Preventive maintenance included</td>
+              <td><input type="radio" name="m13b"></td>
+              <td><input type="radio" name="m13b"></td>
+              <td><input type="radio" name="m13b"></td>
+              <td><input type="radio" name="m13b"></td>
+            </tr>
+            <tr>
+              <td>AS/NZS 4187 compliance documentation</td>
+              <td><input type="radio" name="m13c"></td>
+              <td><input type="radio" name="m13c"></td>
+              <td><input type="radio" name="m13c"></td>
+              <td><input type="radio" name="m13c"></td>
+            </tr>
+            <tr>
+              <td>Online cycle tracking / reporting dashboard</td>
+              <td><input type="radio" name="m13d"></td>
+              <td><input type="radio" name="m13d"></td>
+              <td><input type="radio" name="m13d"></td>
+              <td><input type="radio" name="m13d"></td>
+            </tr>
+            <tr>
+              <td>Staff training & re-certification support</td>
+              <td><input type="radio" name="m13e"></td>
+              <td><input type="radio" name="m13e"></td>
+              <td><input type="radio" name="m13e"></td>
+              <td><input type="radio" name="m13e"></td>
+            </tr>
+            <tr>
+              <td>Consumables (pouches, indicators) bundled</td>
+              <td><input type="radio" name="m13f"></td>
+              <td><input type="radio" name="m13f"></td>
+              <td><input type="radio" name="m13f"></td>
+              <td><input type="radio" name="m13f"></td>
+            </tr>
+            <tr>
+              <td>Technology refresh / upgrade mid-contract</td>
+              <td><input type="radio" name="m13g"></td>
+              <td><input type="radio" name="m13g"></td>
+              <td><input type="radio" name="m13g"></td>
+              <td><input type="radio" name="m13g"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div>
+        <div class="section-title">Decision-Making & Procurement Process</div>
+        <div class="section-subtitle">Understanding how decisions like this get made in your facility</div>
+      </div>
+    </div>
+    <div class="questions">
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q14</span>
+          <div>
+            <div class="q-text">Who in your facility would have the most influence over a decision to adopt sterilisation-as-a-service?</div>
+            <div class="q-note">Select all that apply.</div>
+          </div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-option"><input type="checkbox"> Chief Financial Officer / Finance Director</label>
+          <label class="checkbox-option"><input type="checkbox"> Director of Nursing / Nurse Unit Manager</label>
+          <label class="checkbox-option"><input type="checkbox"> Infection Prevention & Control Manager</label>
+          <label class="checkbox-option"><input type="checkbox"> Procurement / Supply Chain Manager</label>
+          <label class="checkbox-option"><input type="checkbox"> Biomedical Engineering Manager</label>
+          <label class="checkbox-option"><input type="checkbox"> CEO / General Manager</label>
+          <label class="checkbox-option"><input type="checkbox"> Clinical Governance Committee</label>
+          <label class="checkbox-option"><input type="checkbox"> I don't know who would decide this</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q15</span>
+          <div>
+            <div class="q-text">Does your facility have an existing equipment lease or managed service agreement in place (for any type of clinical equipment)?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q15" value="yes_steril"> Yes — including sterilisation equipment</label>
+          <label class="radio-option"><input type="radio" name="q15" value="yes_other"> Yes — but for other equipment (e.g., imaging, patient monitoring)</label>
+          <label class="radio-option"><input type="radio" name="q15" value="no"> No, we purchase all equipment outright</label>
+          <label class="radio-option"><input type="radio" name="q15" value="mixed"> Mixed — some leased, some purchased</label>
+          <label class="radio-option"><input type="radio" name="q15" value="dk"> Don't know</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q16</span>
+          <div>
+            <div class="q-text">How long does a major equipment procurement decision typically take in your organisation, from initial discussion to contract execution?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q16" value="lt3m"> Less than 3 months</label>
+          <label class="radio-option"><input type="radio" name="q16" value="3-6m"> 3–6 months</label>
+          <label class="radio-option"><input type="radio" name="q16" value="6-12m"> 6–12 months</label>
+          <label class="radio-option"><input type="radio" name="q16" value="gt12m"> More than 12 months</label>
+          <label class="radio-option"><input type="radio" name="q16" value="varies"> Highly variable</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div>
+        <div class="section-title">Future Intent & Open Feedback</div>
+        <div class="section-subtitle">Your thoughts and forward-looking perspective</div>
+      </div>
+    </div>
+    <div class="questions">
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q17</span>
+          <div>
+            <div class="q-text">Is your facility currently planning to replace or upgrade any sterilisation equipment in the next 24 months?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q17" value="yes_definite"> Yes — budget is confirmed</label>
+          <label class="radio-option"><input type="radio" name="q17" value="yes_likely"> Yes — likely but not yet approved</label>
+          <label class="radio-option"><input type="radio" name="q17" value="maybe"> Possibly — under discussion</label>
+          <label class="radio-option"><input type="radio" name="q17" value="no"> No plans in this timeframe</label>
+          <label class="radio-option"><input type="radio" name="q17" value="dk"> Don't know</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q18</span>
+          <div>
+            <div class="q-text">If a SaaS sterilisation provider were to approach your facility today with a pilot offer (e.g., 3-month free trial with full service), how would your facility likely respond?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q18" value="very_interested"> Very interested — I'd champion it internally</label>
+          <label class="radio-option"><input type="radio" name="q18" value="interested"> Interested — worth exploring formally</label>
+          <label class="radio-option"><input type="radio" name="q18" value="cautious"> Cautious — would need to go through extensive review</label>
+          <label class="radio-option"><input type="radio" name="q18" value="unlikely"> Unlikely — not aligned with current strategy</label>
+          <label class="radio-option"><input type="radio" name="q18" value="no"> Definitely not interested</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q19</span>
+          <div>
+            <div class="q-text">Would you be willing to participate in a 30-minute follow-up interview to explore this concept in more depth?</div>
+          </div>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option"><input type="radio" name="q19" value="yes"> Yes — please contact me</label>
+          <label class="radio-option"><input type="radio" name="q19" value="maybe"> Maybe — depends on timing</label>
+          <label class="radio-option"><input type="radio" name="q19" value="no"> No, thank you</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-header">
+          <span class="q-number">Q20</span>
+          <div>
+            <div class="q-text">Is there anything else you would like to share about sterilisation needs, challenges, or what would make a rental service model work for your facility?</div>
+            <div class="q-note">Open text — your honest input is valuable.</div>
+          </div>
+        </div>
+        <textarea placeholder="Please share any thoughts, questions, or suggestions..."></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <p>Thank you for taking the time to complete this survey. Your responses will remain confidential and will be used solely for the purposes of this feasibility study. Results will be shared with participating stakeholders in aggregate form only.</p>
+    <button class="submit-btn" onclick="submitSurvey()">
+      Submit Response
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="confidential-note">🔒 Responses are anonymised. Contact: feasibility@macquariehospital.com.au</div>
+  </div>
+
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <h3>Response Received</h3>
+    <p>Thank you for participating in the Sterilisation as a Service feasibility study. Your insights are greatly appreciated and will contribute to shaping the future of sterile services in Australian healthcare.</p>
+    <button class="close-btn" onclick="document.getElementById('successOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script>
+  const scaleValues = {};
+
+  function setScale(id, val, btn) {
+    scaleValues[id] = val;
+    const group = document.getElementById('scale-' + id);
+    group.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updateProgress();
+  }
+
+  function selectRespondent(card) {
+    document.querySelectorAll('.respondent-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = 20;
+    let answered = 0;
+
+    if (document.querySelector('.respondent-card.selected')) answered++;
+
+    const radioGroups = ['q1','q3','q6','q11','q12','q15','q16','q17','q18','q19','q4','q7','q10'];
+    radioGroups.forEach(g => {
+      if (document.querySelector(`input[name="${g}"]:checked`)) answered++;
+    });
+
+    const scales = ['q4','q7','q10'];
+    scales.forEach(s => { if (scaleValues[s]) answered++; });
+
+    const checked2 = document.querySelectorAll('input[type="checkbox"]:checked').length;
+    if (checked2 > 0) answered = Math.min(answered + 3, total);
+
+    const ta = document.querySelector('textarea');
+    if (ta && ta.value.trim().length > 5) answered++;
+
+    answered = Math.min(answered, total);
+    const pct = Math.round((answered / total) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = pct + '% complete';
+  }
+
+  function submitSurvey() {
+    document.getElementById('successOverlay').classList.add('show');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressLabel').textContent = '100% complete';
+  }
+
+  // Track progress on any input change
+  document.addEventListener('change', updateProgress);
+  document.addEventListener('input', updateProgress);
+</script>
+
+</body>
+</html>
